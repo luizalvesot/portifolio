@@ -7,7 +7,7 @@ import { Hero }       from './components/Hero'
 import { Skills }     from './components/Skills'
 import { Experience } from './components/Experience'
 import { Projects }   from './components/Projects'
-import { Blog }       from './components/Blog'
+{/*import { Blog }       from './components/Blog'*/}
 import { Footer }     from './components/Footer'
 
 function App() {
@@ -16,7 +16,7 @@ function App() {
     // O <> evita criar uma <div> desnecessária no HTML final.
     <>
       <Navbar />
-      <main>
+      <main className='bg-neutral-800/90 backdrop-blur-sm'>
         <Hero />
         <Skills />
         <Experience />
