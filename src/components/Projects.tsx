@@ -13,10 +13,10 @@ const statusStyle: Record<string, string> = {
 
 export function Projects() {
   return (
-    <section id="projetos" className="border-t border-neutral-200 bg-white">
+    <section id="Projetos" className="border-t border-blue-600 bg-white">
       <div className="max-w-5xl mx-auto px-6 py-16">
 
-        <h2 className="text-xs font-medium text-neutral-400 uppercase tracking-widest mb-10">
+        <h2 className="text-lg font-medium text-neutral-700 uppercase tracking-widest mb-10">
           projetos
         </h2>
 

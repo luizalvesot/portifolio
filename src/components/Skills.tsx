@@ -17,13 +17,19 @@ export function Skills() {
   const allSkills: Skill[] = Object.values(skills).flat()
 
   return (
-    <div className="border-y border-neutral-200 bg-white">
-      <div className="max-w-5xl mx-auto px-6 py-4 flex flex-wrap gap-2">
+    <div className="border-y border-blue-600 bg-white py-15">
+
+      {/* Título — h2 para SEO */}
+      <h2 className="text-lg font-medium text-neutral-700 uppercase tracking-widest mx-auto max-w-5xl px-6 pb-12">
+        habilidades técnicas
+      </h2>
+
+      <div className="max-w-5xl mx-auto px-6 flex flex-wrap gap-2">
         {/* .map() é como um forEach, mas retorna JSX para o React renderizar */}
         {allSkills.map((skill) => (
           <span
             key={skill.name} // "key" é obrigatório em listas — ajuda o React a identificar cada item
-            className={`text-xs px-3 py-1.5 rounded-full border transition-colors ${
+            className={`text-sm px-3 py-1.5 rounded-full border transition-colors hover:shadow-md hover:cursor-pointer ${
               skill.highlight
                 // Tailwind condicional — muda a classe baseado em uma condição
                 ? 'bg-blue-50 text-blue-700 border-blue-200'
