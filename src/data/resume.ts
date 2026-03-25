@@ -3,13 +3,13 @@
 
 export const profile = {
   name: 'Luiz Otavio Alves',
-  title: 'Analista Desenvolvedor de Sistemas',
+  title: 'Desenvolvedor de Sistemas',
   location: 'Botelhos, MG — Brasil',
   email: 'luizotavio.alves18@gmail.com',
   phone: '(35) 99898-9520',
   linkedin: 'https://linkedin.com/in/luiz-otavio-alves-62098614a/',
-  github: 'https://github.com/', // adicione seu GitHub aqui
-  bio: 'Desenvolvedor com background em infraestrutura. Especializado em integrações com Asterisk, APIs REST e automação de processos com PHP e Laravel.',
+  github: 'https://github.com/luizalvesot',
+  bio: 'Desenvolvedor fullstack com background em infraestrutura — acredito ser uma combinação que me dá uma visão mais completa na hora de construir e integrar sistemas. Trabalho principalmente com PHP, Laravel, Node.js e APIs REST, com experiência em automações via Asterisk, ambientes Linux e inteligência artificial mais recentemente. Formado em Ciência da Computação pela PUC Minas, onde atualmente curso pós-graduação em Análise e Desenvolvimento de Sistemas. Sempre em busca do próximo problema para resolver e facilitar a vida de alguém.',
 }
 
 export const skills = {
@@ -17,7 +17,7 @@ export const skills = {
   languages: [
     { name: 'PHP', highlight: true },
     { name: 'JavaScript', highlight: true },
-    { name: 'TypeScript', highlight: true },
+    { name: 'TypeScript', highlight: false },
     { name: 'Java', highlight: false },
     { name: 'C#', highlight: false },
   ],
@@ -28,18 +28,21 @@ export const skills = {
     { name: 'Vue', highlight: false },
     { name: 'Express', highlight: false },
     { name: 'Bootstrap', highlight: false },
+    { name: 'Tailwind', highlight: false },
   ],
   databases: [
-    { name: 'MySQL', highlight: false },
+    { name: 'MySQL', highlight: true },
     { name: 'PostgreSQL', highlight: false },
     { name: 'MongoDB', highlight: false },
   ],
   tools: [
-    { name: 'Docker', highlight: false },
-    { name: 'Git', highlight: false },
-    { name: 'APIs REST', highlight: false },
-    { name: 'Asterisk', highlight: false },
-    { name: 'IA Generativa', highlight: false },
+    { name: 'Docker', highlight: true },
+    { name: 'Git', highlight: true },
+    { name: 'APIs REST', highlight: true },
+    { name: 'Asterisk', highlight: true },
+    { name: 'IA Generativa', highlight: true },
+    { name: 'Linux', highlight: true },
+    { name: 'Grafana', highlight: false },
   ],
 }
 
@@ -49,7 +52,7 @@ export const experience = [
     id: 1,
     company: 'Easytec Brasil',
     role: 'Analista desenvolvedor de sistemas',
-    period: 'jun 2022 — presente',
+    period: 'junho de 2022 — presente',
     current: true, // usado para destacar visualmente
     description:
       'Desenvolvimento de aplicações customizadas integradas ao Asterisk com PHP, Laravel e APIs REST para automação de fluxos de ligações e processos de clientes.',
@@ -59,7 +62,7 @@ export const experience = [
     id: 2,
     company: 'Outcenter (Atual Alares)',
     role: 'Técnico de informática',
-    period: 'dez 2019 — jun 2022',
+    period: 'dezembro de 2019 — junho de 2022',
     current: false,
     description:
       'Manutenção de infraestrutura de redes e servidores, suporte interno, telefonia e câmeras. Ferramentas: Windows Server, Linux, MikroTik, switches e servidores Dell.',
@@ -69,7 +72,7 @@ export const experience = [
     id: 3,
     company: 'Outcenter',
     role: 'Monitor de suporte e sistemas',
-    period: 'nov 2018 — dez 2019',
+    period: 'novembro de 2018 — dezembro de 2019',
     current: false,
     description:
       'Monitoramento de redes com Zabbix, configurações em switches Huawei, rádios Céragon, Ubiquiti e roteadores MikroTik.',
@@ -79,7 +82,7 @@ export const experience = [
     id: 4,
     company: 'Outcenter',
     role: 'Operador de suporte técnico',
-    period: 'nov 2016 — nov 2018',
+    period: 'novembro de 2016 — novembro de 2018',
     current: false,
     description:
       'Suporte a clientes por telefone e plataformas digitais para resolução de problemas de internet.',
@@ -99,7 +102,7 @@ export const education = [
     id: 2,
     degree: 'Bacharelado em Ciência da Computação',
     institution: 'PUC Minas',
-    period: 'Concluído em dez 2022',
+    period: 'Concluído em dezembro de 2022',
     current: false,
   },
 ]
