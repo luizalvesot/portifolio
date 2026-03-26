@@ -11,6 +11,11 @@ export function Hero() {
   return (
     <section className="max-w-5xl mx-auto px-6 py-16 flex flex-col md:flex-row items-center gap-12">
 
+      {/* Overlay para embaçar o fundo quando modais estão abertos */}
+      {(isModalOpen || isModalContactOpen) && (
+        <div className="fixed inset-0 backdrop-blur-sm z-40"></div>
+      )}
+
       {/* Avatar */}
       <div className="flex-shrink-0">
         <div 
@@ -46,7 +51,7 @@ export function Hero() {
                 />
                 <button
                   onClick={() => setIsModalOpen(false)}
-                  className="absolute top-4 right-4 bg-black bg-opacity-60 hover:bg-opacity-80 text-white rounded-full w-10 h-10 flex items-center justify-center transition-colors"
+                  className="absolute top-4 right-4 bg-black bg-opacity-60 hover:bg-blue-600 hover:cursor-pointer text-white rounded-full w-10 h-10 flex items-center justify-center transition-colors"
                 >
                   ✕
                 </button>
@@ -68,8 +73,8 @@ export function Hero() {
         {/* Botões de ação */}
         <div className="flex gap-3 mt-2">
           <button
-            onClick={() => document.getElementById('projetos')?.scrollIntoView({ behavior: 'smooth' })}
-            className="px-5 py-2.5 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 transition-colors"
+            onClick={() => document.getElementById('Projetos')?.scrollIntoView({ behavior: 'smooth' })}
+            className="px-5 py-2.5 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 hover:cursor-pointer transition-colors"
           >
             Ver projetos
           </button>
@@ -86,7 +91,7 @@ export function Hero() {
         {isModalContactOpen && (
           <div 
             onClick={() => setIsModalContactOpen(false)}
-            className="fixed bg-blue-100 bg-opacity-50 rounded-lg p-1 z-50 cursor-pointer max-w-sm w-full h-45 flex items-center justify-center"
+            className="fixed top-20 left-1/2 transform -translate-x-1/2 bg-blue-100 bg-opacity-50 rounded-lg p-1 z-50 cursor-pointer max-w-sm w-full h-45 flex items-center justify-center"
           >
             <div 
               onClick={(e) => e.stopPropagation()}
