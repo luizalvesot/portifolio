@@ -125,7 +125,47 @@ export const projects = [
     description:
       'Este site — Vite + React + TypeScript + Tailwind, deploy via Docker e Traefik com CI/CD no GitHub Actions.',
     techs: ['React', 'TypeScript', 'Docker', 'Tailwind'],
-    status: 'online',
+    status: 'em breve',
+    url: null,
+    github: null,
+  },
+  {
+    id: 3,
+    title: 'Sistema de Gestão de Chamados',
+    description:
+      'Aplicação web para gerenciamento de tickets de suporte técnico com integração ao Asterisk para notificações automáticas.',
+    techs: ['Laravel', 'MySQL', 'JavaScript', 'Asterisk'],
+    status: 'em breve',
+    url: null,
+    github: null,
+  },
+  {
+    id: 4,
+    title: 'API de Monitoramento de Redes',
+    description:
+      'API REST para monitoramento de dispositivos de rede com alertas em tempo real e dashboards integrados.',
+    techs: ['Node.js', 'Express', 'MongoDB', 'Grafana'],
+    status: 'em breve',
+    url: null,
+    github: null,
+  },
+  {
+    id: 5,
+    title: 'Bot de Automação para Discord',
+    description:
+      'Bot inteligente para servidores Discord com comandos personalizados e integração com APIs de IA generativa.',
+    techs: ['Node.js', 'Discord.js', 'OpenAI API', 'MongoDB'],
+    status: 'em breve',
+    url: null,
+    github: null,
+  },
+  {
+    id: 6,
+    title: 'Aplicativo Mobile de Controle de Estoque',
+    description:
+      'App React Native para controle de inventário com sincronização em tempo real e relatórios detalhados.',
+    techs: ['React Native', 'Firebase', 'TypeScript', 'Node.js'],
+    status: 'em breve',
     url: null,
     github: null,
   },
