@@ -40,6 +40,24 @@ export function Skills() {
           </span>
         ))}
       </div>
+
+      <div className="max-w-5xl mx-auto px-6 mt-8">
+        <div className="bg-white border border-neutral-200 rounded-lg shadow-sm p-4">
+          <h3 className="text-sm font-medium text-neutral-600 mb-3 flex items-center gap-2">
+            Legenda
+          </h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="flex items-center gap-3">
+              <span className="text-sm px-3 py-1.5 rounded-full border transition-colors hover:shadow-md hover:cursor-pointer bg-blue-50 text-blue-700 border-blue-200"></span>
+              <span className="text-sm text-neutral-600">Tecnologias mais utilizadas</span>
+            </div>
+            <div className="flex items-center gap-3">
+              <span className="text-sm px-3 py-1.5 rounded-full border transition-colors hover:shadow-md hover:cursor-pointer bg-neutral-50 text-neutral-500 border-neutral-200"></span>
+              <span className="text-sm text-neutral-600">Tecnologias secundárias</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   )
 }
