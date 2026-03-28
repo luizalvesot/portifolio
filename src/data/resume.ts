@@ -121,6 +121,16 @@ export const projects = [
   },
   {
     id: 2,
+    title: 'Padaria Manager',
+    description:
+      'Sistema de gerenciamento de vendas e estoque desenvolvido para padarias de pequeno porte. Ele oferece uma solução completa para controlar clientes, fornecedores, produtos, vendas (fiado e à vista), proporcionando uma facilidade na gestão das vendas.',
+    techs: ['PHP', 'Laravel', 'MySQL', 'JavaScript', 'Livewire', 'Bootstrap'],
+    status: 'online',
+    url: null,
+    github: "https://github.com/luizalvesot/padaria_manager",
+  },
+  {
+    id: 3,
     title: 'Dashboard Asterisk',
     description:
       'Painel de análise de ligações em tempo real integrado à central Asterisk via AMI e APIs REST.',
@@ -130,7 +140,7 @@ export const projects = [
     github: null,
   },
   {
-    id: 3,
+    id: 4,
     title: 'Portfólio pessoal',
     description:
       'Este site — Vite + React + TypeScript + Tailwind, deploy via Docker e Traefik com CI/CD no GitHub Actions.',
@@ -140,7 +150,7 @@ export const projects = [
     github: null,
   },
   {
-    id: 4,
+    id: 5,
     title: 'Sistema de Gestão de Chamados',
     description:
       'Aplicação web para gerenciamento de tickets de suporte técnico com integração ao Asterisk para notificações automáticas.',
@@ -150,21 +160,11 @@ export const projects = [
     github: null,
   },
   {
-    id: 5,
+    id: 6,
     title: 'API de Monitoramento de Redes',
     description:
       'API REST para monitoramento de dispositivos de rede com alertas em tempo real e dashboards integrados.',
     techs: ['Node.js', 'Express', 'MongoDB', 'Grafana'],
-    status: 'em breve',
-    url: null,
-    github: null,
-  },
-  {
-    id: 6,
-    title: 'Bot de Automação para Discord',
-    description:
-      'Bot inteligente para servidores Discord com comandos personalizados e integração com APIs de IA generativa.',
-    techs: ['Node.js', 'Discord.js', 'OpenAI API', 'MongoDB'],
     status: 'em breve',
     url: null,
     github: null,
