@@ -110,6 +110,16 @@ export const education = [
 // Seus projetos — adicione mais conforme for documentando
 export const projects = [
   {
+    id: 0,
+    title: 'Central de serviços',
+    description:
+      'Um sistema web intuitivo e clean para eletricistas gerenciarem seus clientes, ordens de serviço e gerar ordem em PDF.',
+    techs: ['PHP', 'Laravel', 'Bootstrap', 'Dompdf'],
+    status: 'online', // 'online' | 'em breve' | 'wip'
+    url: null,
+    github: 'https://github.com/luizalvesot/central_servicos',
+  },
+  {
     id: 1,
     title: 'Dashboard Asterisk',
     description:
