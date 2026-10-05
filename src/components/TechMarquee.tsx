@@ -18,7 +18,7 @@ export function TechMarquee() {
             className="inline-flex items-center gap-3 font-mono text-[17px] font-medium whitespace-nowrap text-text"
           >
             {tech.logo ? (
-              <img src={tech.logo} alt="" width={24} height={24} className="h-6 w-6 max-w-none shrink-0" />
+              <img src={tech.logo} alt="" width={24} height={24} loading="lazy" decoding="async" className="h-6 w-6 max-w-none shrink-0" />
             ) : (
               <SparkleIcon className="shrink-0" />
             )}

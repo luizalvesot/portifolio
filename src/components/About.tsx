@@ -44,7 +44,7 @@ export function About() {
             <DownloadIcon size={22} strokeWidth={2} />
             Baixar currículo completo
           </span>
-          <span className="font-mono text-[13px] opacity-85">
+          <span className="font-mono text-[13px]">
             {site.resume.fileName} · {site.resume.size}
           </span>
         </ResumeLink>
