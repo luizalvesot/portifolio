@@ -1,5 +1,5 @@
 // Metadados por rota. Usado no pré-render (HTML estático) e no cliente (navegação SPA).
-import { profile, projects, site, stack } from './data/portfolio'
+import { profile, projectPath, projects, site, stack } from './data/portfolio'
 
 export type PageMeta = {
   title: string
@@ -17,14 +17,14 @@ export function getPageMeta(pathname: string): PageMeta | null {
     return {
       title: `${project.title} · ${profile.name}`,
       description: project.description,
-      path: `/projetos/${project.slug}`,
+      path: projectPath(project.slug),
     }
   }
   return null
 }
 
 /** Rotas pré-renderizadas no build (e listadas no sitemap). */
-export const prerenderRoutes = ['/', ...projects.map((p) => `/projetos/${p.slug}`)]
+export const prerenderRoutes = ['/', ...projects.map((p) => projectPath(p.slug))]
 
 const escape = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')

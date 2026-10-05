@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import type { Project } from '../data/portfolio'
+import { projectPath, type Project } from '../data/portfolio'
 import { ProjectImage } from './ProjectImage'
 import { Tags } from './Tags'
 
@@ -27,7 +27,7 @@ export function FeaturedProject({ project }: { project: Project }) {
         </dl>
         <Tags tags={project.tags} />
         <div className="mt-auto flex flex-col gap-3 md:flex-row">
-          <Link to={`/projetos/${project.slug}`} className="btn btn-primary">
+          <Link to={projectPath(project.slug)} className="btn btn-primary">
             Ver detalhes
           </Link>
           {project.links.github && (

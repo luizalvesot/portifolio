@@ -230,3 +230,6 @@ export const projects: Project[] = [
 
 export const featuredProject = projects.find((p) => p.featured) ?? projects[0]
 export const otherProjects = projects.filter((p) => p !== featuredProject)
+
+/** URL da página do projeto. Com barra final: é o arquivo gerado no pré-render (projetos/<slug>/index.html). */
+export const projectPath = (slug: string) => `/projetos/${slug}/`

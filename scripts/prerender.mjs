@@ -18,7 +18,7 @@ for (const route of prerenderRoutes) {
   const html = template
     .replace('<!--app-head-->', () => renderHeadTags(meta))
     .replace('<!--app-html-->', () => render(route))
-  const file = route === '/' ? join(dist, 'index.html') : join(dist, route, 'index.html')
+  const file = join(dist, route, 'index.html')
   await mkdir(dirname(file), { recursive: true })
   await writeFile(file, html)
   console.log(`prerender: ${route} -> ${file.replace(root + '/', '')}`)

@@ -2,7 +2,7 @@ import { Link, Navigate, useParams } from 'react-router'
 import { HeaderShell } from '../components/Header'
 import { CodeIcon, PlayIcon } from '../components/icons'
 import { Tags } from '../components/Tags'
-import { projects } from '../data/portfolio'
+import { projectPath, projects } from '../data/portfolio'
 
 export function ProjectDetail() {
   const { slug } = useParams()
@@ -136,7 +136,7 @@ export function ProjectDetail() {
               <Tags tags={project.tags} />
             </div>
             <Link
-              to={`/projetos/${next.slug}`}
+              to={projectPath(next.slug)}
               className="border-t border-border-softer pt-5 text-[15px] font-medium"
             >
               Próximo projeto →

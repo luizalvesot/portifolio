@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import type { Project } from '../data/portfolio'
+import { projectPath, type Project } from '../data/portfolio'
 import { ProjectImage } from './ProjectImage'
 import { Tags } from './Tags'
 
@@ -13,7 +13,7 @@ export function ProjectCard({ project }: { project: Project }) {
         <Tags tags={project.tags} className="mt-1" />
       </div>
       <div className="mt-auto flex gap-6 border-t border-border-softer px-2 pt-3 pb-1">
-        <Link to={`/projetos/${project.slug}`} className="link-sm" aria-label={`Detalhes de ${project.title}`}>
+        <Link to={projectPath(project.slug)} className="link-sm" aria-label={`Detalhes de ${project.title}`}>
           Detalhes →
         </Link>
         {project.links.github && (
