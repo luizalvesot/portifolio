@@ -1,124 +1,94 @@
-// Hero.tsx
-// Seção principal — primeira coisa que o visitante vê.
-
-import { useState } from 'react'
-import { profile } from '../data/resume'
-import profileImage from '../assets/b61c1897-2426-4fc3-9924-220e8384d340~1.jpg'
+import { useCallback, useState } from 'react'
+import { hero, profile, site } from '../data/portfolio'
+import { ArrowDownIcon } from './icons'
+import { PhotoModal } from './PhotoModal'
+import { ResumeLink } from './ResumeLink'
 
 export function Hero() {
-  const [isModalOpen, setIsModalOpen] = useState(false)
-  const [isModalContactOpen, setIsModalContactOpen] = useState(false)
+  const [photoOpen, setPhotoOpen] = useState(false)
+  const closePhoto = useCallback(() => setPhotoOpen(false), [])
+
   return (
-    <section className="max-w-5xl mx-auto px-6 py-16 flex flex-col md:flex-row items-center gap-12">
-
-      {/* Overlay para embaçar o fundo quando modais estão abertos */}
-      {(isModalOpen || isModalContactOpen) && (
-        <div className="fixed inset-0 backdrop-blur-sm z-40"></div>
-      )}
-
-      {/* Avatar */}
-      <div className="flex-shrink-0">
-        <div 
-          onClick={() => setIsModalOpen(true)}
-          className="w-32 rounded-2xl bg-blue-50 border border-blue-100 overflow-hidden flex items-center justify-center cursor-pointer hover:shadow-lg transition-shadow"
+    <section id="topo" className="flex flex-col gap-10 px-(--gutter) pt-14 pb-16 xl:pt-[88px] xl:pb-24">
+      <div className="flex items-center gap-4">
+        <button
+          type="button"
+          aria-label={`Ampliar foto de ${profile.name}`}
+          aria-haspopup="dialog"
+          onClick={() => setPhotoOpen(true)}
+          className="h-12 w-12 shrink-0 cursor-pointer rounded-full border-0 bg-transparent p-0 transition-transform duration-[250ms] ease-[ease] hover:scale-[1.18] focus-visible:outline-offset-4"
         >
-          <img src={profileImage} alt="Luiz Otavio" className="w-full h-full object-contain" />
-        </div>
-      </div>
-
-      {/* Texto principal */}
-      <div className="flex flex-col gap-4">
-        {/* Tag de localização/cargo */}
-        <span className="text-sm font-medium text-blue-600 bg-blue-50 px-3 py-1 rounded-full w-fit">
-          {profile.title} · {profile.location}
-        </span>
-
-        {/* Modal com imagem ampliada */}
-        {isModalOpen && (
-          <div 
-            onClick={() => setIsModalOpen(false)}
-            className="fixed bg-blue-100 bg-opacity-50 flex items-center justify-center rounded-lg p-1 z-50 cursor-pointer"
-          >
-            <div 
-              onClick={(e) => e.stopPropagation()}
-              className="bg-white rounded-2xl shadow-2xl max-w-2xl w-full overflow-hidden"
-            >
-              <div className="relative">
-                <img 
-                  src={profileImage} 
-                  alt="Luiz Otavio" 
-                  className="w-full h-auto"
-                />
-                <button
-                  onClick={() => setIsModalOpen(false)}
-                  className="absolute top-4 right-4 bg-black bg-opacity-60 hover:bg-blue-600 hover:cursor-pointer text-white rounded-full w-10 h-10 flex items-center justify-center transition-colors"
-                >
-                  ✕
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Nome grande — h1 para SEO */}
-        <h1 className="text-4xl font-medium text-neutral-50 leading-tight">
-          {profile.name}
-        </h1>
-
-        {/* Bio */}
-        <p className="text-neutral-300 leading-relaxed max-w-2xl">
-          {profile.bio}
+          <img
+            src={profile.photo.small}
+            alt=""
+            width={48}
+            height={48}
+            className="block h-12 w-12 rounded-full object-cover shadow-avatar"
+          />
+        </button>
+        <p className="m-0 flex flex-wrap items-center gap-x-[14px] gap-y-1 font-mono text-[14px] text-muted">
+          <span>{profile.location}</span>
+          <span aria-hidden="true" className="text-sep">
+            /
+          </span>
+          <span>{profile.workModes}</span>
         </p>
-
-        {/* Botões de ação */}
-        <div className="flex gap-3 mt-2">
-          <button
-            onClick={() => document.getElementById('Projetos')?.scrollIntoView({ behavior: 'smooth' })}
-            className="px-5 py-2.5 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 hover:cursor-pointer transition-colors"
-          >
-            Ver projetos
-          </button>
-          <button
-            onClick={() => setIsModalContactOpen(true)}
-            className="px-5 py-2.5 border border-neutral-200 text-neutral-200 text-sm rounded-lg hover:border-neutral-400 hover:text-neutral-300 hover:cursor-pointer transition-colors"
-          >
-            Informações de contato
-          </button>
-        </div>
       </div>
 
-      {/* Modal com informações de contato */}
-        {isModalContactOpen && (
-          <div 
-            onClick={() => setIsModalContactOpen(false)}
-            className="fixed top-20 left-1/2 transform -translate-x-1/2 bg-blue-100 bg-opacity-50 rounded-lg p-1 z-50 cursor-pointer max-w-sm w-full h-45 flex items-center justify-center"
-          >
-            <div 
-              onClick={(e) => e.stopPropagation()}
-              className="bg-white rounded-2xl shadow-2xl max-w-2xl w-full h-full overflow-hidden"
-            >
-              <div className="relative">
-                <div className="p-6 flex flex-col gap-4">
-                  <h2 className="text-lg font-bold text-neutral-900">Informações de Contato</h2>
-                  <p className="text-sm text-neutral-700">
-                    <strong>Email:</strong> {profile.email}
-                  </p>
-                  <p className="text-sm text-neutral-700">
-                    <strong>Telefone:</strong> {profile.phone}
-                  </p>
-                </div>
+      {photoOpen && <PhotoModal onClose={closePhoto} />}
 
-                <button
-                  onClick={() => setIsModalContactOpen(false)}
-                  className="text-sm bg-blue-600 bg-opacity-60 hover:bg-blue-800 hover:cursor-pointer text-white rounded px-4 py-1 absolute top-32 right-4 transition-colors"
-                >
-                  Fechar
-                </button>
-              </div>
+      <h1 className="m-0 text-[clamp(40px,12vw,72px)] leading-none font-semibold tracking-[-0.055em] text-ink md:text-[clamp(56px,9vw,132px)] md:whitespace-nowrap xl:text-display">
+        {profile.name}
+        <span className="text-primary">.</span>
+      </h1>
+
+      <div className="grid grid-cols-1 items-start gap-x-6 border-t border-border pt-2 xl:grid-cols-12">
+        <div className="flex flex-col gap-8 pt-8 xl:col-span-7">
+          <p className="m-0 text-[26px] leading-[1.25] font-medium tracking-[-0.025em] text-ink md:text-hero">
+            {hero.tagline.before}
+            <span className="text-primary">{hero.tagline.highlight}</span>
+            {hero.tagline.after}
+          </p>
+          <div className="flex flex-col gap-[14px] md:flex-row md:items-center">
+            <a href="#projetos" className="btn btn-primary">
+              Ver projetos
+              <ArrowDownIcon />
+            </a>
+            <ResumeLink className="btn btn-ghost">Baixar currículo</ResumeLink>
+            <div className="mt-2 flex gap-5 text-[15px] font-medium md:mt-0 md:ml-[14px]">
+              <a href={profile.links.github} target="_blank" rel="noopener noreferrer">
+                GitHub ↗
+              </a>
+              <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer">
+                LinkedIn ↗
+              </a>
             </div>
           </div>
-        )}
+        </div>
 
+        <aside
+          aria-label="O que estou fazendo agora"
+          className="mt-8 overflow-hidden rounded-file border border-border bg-surface xl:col-span-4 xl:col-start-9"
+        >
+          <div className="flex items-center justify-between border-b border-border bg-surface-muted px-4 py-[10px] font-mono text-[12px] text-muted">
+            <span className="inline-flex items-center gap-2">
+              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-primary" />
+              agora.md
+            </span>
+            <span>{site.updatedAt}</span>
+          </div>
+          <ul className="m-0 flex list-none flex-col gap-[14px] px-5 pt-5 pb-[22px] text-[16px] leading-[1.45] text-text">
+            {hero.now.map((item) => (
+              <li key={item} className="flex gap-3">
+                <span aria-hidden="true" className="font-mono text-primary">
+                  →
+                </span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      </div>
     </section>
   )
 }
