@@ -45,7 +45,7 @@
   --shadow-avatar: 0 0 0 2px var(--color-white), 0 0 0 3px var(--color-avatar-ring);
 
   /* Fontes */
-  --font-sans: 'Geist Sans', system-ui, sans-serif;
+  --font-sans: 'Geist', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
   /* Escala tipográfica */
