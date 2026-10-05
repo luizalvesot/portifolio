@@ -110,12 +110,12 @@
   }
 }
 
-/* Spec: parar a faixa animada e o cursor piscando */
+/* Reduz animações (cursor piscando etc.). A faixa de tecnologias ([data-marquee]) fica de fora por decisão de produto. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  *,
+  *:not([data-marquee]),
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
