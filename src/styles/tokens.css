@@ -40,6 +40,10 @@
   --color-white-35: rgb(255 255 255 / 0.35);
   --color-white-10: rgb(255 255 255 / 0.1);
 
+  /* Sombras */
+  --shadow-photo: 0 30px 80px -20px rgb(0 0 0 / 0.5);
+  --shadow-avatar: 0 0 0 2px var(--color-white), 0 0 0 3px var(--color-avatar-ring);
+
   /* Fontes */
   --font-sans: 'Geist Sans', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
