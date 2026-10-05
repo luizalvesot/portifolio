@@ -73,6 +73,10 @@ export const profile = {
   location: 'Botelhos, MG',
   workModes: 'remoto - híbrido - presencial',
   email: 'luizotavio.alves18@gmail.com',
+  // Usados no JSON-LD (SEO)
+  address: { locality: 'Botelhos', region: 'MG', country: 'BR' },
+  worksFor: 'Easytec Brasil',
+  alumniOf: 'PUC Minas',
   photo: {
     small: photoSmall,
     large: photoLarge,

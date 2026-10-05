@@ -1,31 +1,38 @@
-// App.tsx
-// O componente raiz — ele importa e organiza todos os outros.
-// Pensa nele como o "esqueleto" da página.
+import { useEffect, useRef } from 'react'
+import { Navigate, Route, Routes, useLocation } from 'react-router'
+import { Home } from './pages/Home'
+import { ProjectDetail } from './pages/ProjectDetail'
+import { applyPageMeta, getPageMeta } from './seo'
 
-import { Navbar }     from './components/Navbar'
-import { Hero }       from './components/Hero'
-import { Skills }     from './components/Skills'
-import { Experience } from './components/Experience'
-import { Projects }   from './components/Projects'
-{/*import { Blog }       from './components/Blog'*/}
-import { Footer }     from './components/Footer'
+/** Em navegações no cliente: rola até a âncora (/#projetos) ou para o topo, e atualiza as metas. */
+function RouteEffects() {
+  const { pathname, hash } = useLocation()
+  const firstRender = useRef(true)
 
-function App() {
+  useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false
+      return
+    }
+    const meta = getPageMeta(pathname)
+    if (meta) applyPageMeta(meta)
+    const target = hash && document.getElementById(decodeURIComponent(hash.slice(1)))
+    if (target) target.scrollIntoView()
+    else window.scrollTo(0, 0)
+  }, [pathname, hash])
+
+  return null
+}
+
+export function App() {
   return (
-    // Fragment (<>) — o React exige um único elemento raiz.
-    // O <> evita criar uma <div> desnecessária no HTML final.
     <>
-      <Navbar />
-      <main className='bg-neutral-800/90 backdrop-blur-sm'>
-        <Hero />
-        <Skills />
-        <Experience />
-        <Projects />
-        {/* <Blog /> */}
-      </main>
-      <Footer />
+      <RouteEffects />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/projetos/:slug" element={<ProjectDetail />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
     </>
   )
 }
-
-export default App
