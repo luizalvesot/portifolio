@@ -12,7 +12,7 @@ export function Projects() {
             O que eu já construí
           </h2>
         </div>
-        <a href={profile.links.github} target="_blank" rel="noopener noreferrer" className="link-sm">
+        <a href={profile.links.github} target="_blank" rel="noopener noreferrer" className="link-sm shrink-0 whitespace-nowrap">
           Todos os repositórios ↗
         </a>
       </div>
