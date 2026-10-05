@@ -1,0 +1,130 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+/* Fontes auto-hospedadas (só latin e os pesos usados). font-display: swap vem do @fontsource. */
+@import '@fontsource/geist-sans/latin-400.css';
+@import '@fontsource/geist-sans/latin-500.css';
+@import '@fontsource/geist-sans/latin-600.css';
+@import '@fontsource/geist-sans/latin-700.css';
+@import '@fontsource/jetbrains-mono/latin-400.css';
+@import '@fontsource/jetbrains-mono/latin-500.css';
+
+:root {
+  /* Padding lateral do container (spec, seção 3) */
+  --gutter: 20px;
+}
+@media (width >= 768px) {
+  :root {
+    --gutter: 40px;
+  }
+}
+@media (width >= 1280px) {
+  :root {
+    --gutter: 80px;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  a {
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--color-primary);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+  }
+  .on-navy :focus-visible {
+    outline-color: var(--color-sky);
+  }
+}
+
+@layer components {
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    padding: 4px 9px;
+    border-radius: var(--radius-tag);
+    color: var(--color-primary-ink);
+    background: var(--color-tint);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 48px;
+    padding: 0 22px;
+    border-radius: var(--radius-btn);
+    font-weight: 600;
+    font-size: 16px;
+    white-space: nowrap;
+  }
+  .btn-primary,
+  .btn-primary:hover {
+    background: var(--color-primary);
+    color: var(--color-white);
+  }
+  .btn-navy,
+  .btn-navy:hover {
+    background: var(--color-navy);
+    color: var(--color-white);
+  }
+  .btn-ghost {
+    border: 1px solid var(--color-border-strong);
+    color: var(--color-ink);
+    background: var(--color-surface);
+  }
+  .link-sm,
+  .link-sm:hover {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--color-primary);
+  }
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--color-primary);
+  }
+  .h2 {
+    margin: 0;
+    font-size: 38px;
+    line-height: 1;
+    letter-spacing: -0.045em;
+    font-weight: 600;
+  }
+  @media (width >= 768px) {
+    .h2 {
+      font-size: var(--text-h2);
+    }
+  }
+}
+
+/* Spec: parar a faixa animada e o cursor piscando */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

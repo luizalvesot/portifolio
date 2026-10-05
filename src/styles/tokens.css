@@ -1,0 +1,106 @@
+/*
+ * Tokens do design (DESIGN_SPEC.md, seção 1).
+ * Tudo aqui vira CSS variable e utilitário do Tailwind (bg-primary, text-ink, rounded-card...).
+ * As cores padrão do Tailwind são removidas: só existem as cores abaixo.
+ */
+@theme {
+  --color-*: initial;
+
+  /* Fundos */
+  --color-bg: #f4f7fb;
+  --color-surface: #ffffff;
+  --color-surface-muted: #eef3fa;
+  --color-tint: #e9f0fa;
+  --color-tint-strong: #dce8fb;
+  --color-placeholder: #e3ebf6;
+
+  /* Bordas */
+  --color-border: #dce5f1;
+  --color-border-soft: #e1e9f4;
+  --color-border-softer: #e6edf6;
+  --color-border-strong: #bfd0e8;
+  --color-avatar-ring: #c9d8ec;
+
+  /* Marca */
+  --color-primary: #2b6cd4;
+  --color-primary-ink: #1b4fa3;
+  --color-sky: #8db4f0;
+  --color-navy: #0e2240;
+  --color-navy-line: #1e3558;
+  --color-navy-line-soft: #22385c;
+  --color-overlay: rgb(14 34 64 / 0.72);
+
+  /* Texto */
+  --color-ink: #10213a;
+  --color-text: #33445c;
+  --color-muted: #56677f;
+  --color-muted-on-navy: #a8bedd;
+  --color-sep: #b8c7dc;
+  --color-white: #ffffff;
+  --color-white-35: rgb(255 255 255 / 0.35);
+  --color-white-10: rgb(255 255 255 / 0.1);
+
+  /* Fontes */
+  --font-sans: 'Geist Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Escala tipográfica */
+  --text-display: 132px;
+  --text-hero: 34px;
+  --text-h2: 60px;
+  --text-contact: 56px;
+  --text-featured: 38px;
+  --text-card: 26px;
+  --text-service: 22px;
+
+  /* Raios */
+  --radius-tag: 6px;
+  --radius-nav-btn: 8px;
+  --radius-btn: 10px;
+  --radius-file: 12px;
+  --radius-board: 14px;
+  --radius-card: 16px;
+  --radius-featured: 18px;
+  --radius-photo: 24px;
+
+  /* Breakpoints (spec, seção 3): base <768, md 768–1279, xl ≥1280 */
+  --breakpoint-md: 768px;
+  --breakpoint-xl: 1280px;
+
+  --animate-blink: blink 1.1s steps(1) infinite;
+  --animate-marquee: marquee 46s linear infinite;
+  --animate-fade-in: fade-in 0.2s ease;
+  --animate-zoom-in: zoom-in 0.25s ease;
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes zoom-in {
+    from {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
