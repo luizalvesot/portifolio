@@ -9,7 +9,7 @@ export function TechMarquee() {
   const items = [...stack, ...stack]
 
   return (
-    <section aria-label="Tecnologias" className="flex h-[92px] items-center overflow-hidden border-y border-border-soft bg-surface">
+    <section aria-label="Tecnologias" className="box-content flex h-[92px] items-center overflow-hidden border-y border-border-soft bg-surface">
       <ul className="m-0 flex w-max list-none animate-marquee gap-11 p-0 hover:[animation-play-state:paused] motion-reduce:animate-none">
         {items.map((tech, i) => (
           <li
@@ -18,9 +18,9 @@ export function TechMarquee() {
             className="inline-flex items-center gap-3 font-mono text-[17px] font-medium whitespace-nowrap text-text"
           >
             {tech.logo ? (
-              <img src={tech.logo} alt="" width={24} height={24} className="h-6 w-6" />
+              <img src={tech.logo} alt="" width={24} height={24} className="h-6 w-6 max-w-none shrink-0" />
             ) : (
-              <SparkleIcon />
+              <SparkleIcon className="shrink-0" />
             )}
             {tech.name}
           </li>
