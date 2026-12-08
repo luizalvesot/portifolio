@@ -1,21 +1,24 @@
+import { useCallback, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router'
 import { HeaderShell } from '../components/Header'
 import { CodeIcon, PlayIcon } from '../components/icons'
+import { ImageLightbox } from '../components/ImageLightbox'
 import { Tags } from '../components/Tags'
-import { projectPath, projects } from '../data/portfolio'
+import { projectImages, projectPath, projects } from '../data/portfolio'
 
 export function ProjectDetail() {
   const { slug } = useParams()
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
+  const closeLightbox = useCallback(() => setLightboxIndex(null), [])
   const index = projects.findIndex((p) => p.slug === slug)
   if (index === -1) return <Navigate to="/" replace />
 
   const project = projects[index]
   const next = projects[(index + 1) % projects.length]
   const meta = [project.featured ? 'Destaque' : null, project.year, project.type].filter(Boolean).join(' · ')
-  const thumbs = [
-    { label: '[VÍDEO]', active: true },
-    ...[0, 1, 2].map((i) => ({ label: `[PRINT ${i + 1}]`, image: project.gallery?.[i], active: false })),
-  ]
+  // No lightbox a galeria vem depois do print principal
+  const galleryOffset = project.image ? 1 : 0
+  const thumbs = [0, 1, 2].map((i) => ({ label: `[PRINT ${i + 1}]`, image: project.gallery?.[i] }))
 
   return (
     <>
@@ -56,11 +59,14 @@ export function ProjectDetail() {
           {project.video ? (
             <video
               src={project.video}
+              poster={project.image?.src}
+              aria-label={`Vídeo de demonstração de ${project.title}`}
               controls
+              playsInline
               preload="none"
               className="block aspect-video w-full rounded-nav-btn bg-navy xl:aspect-auto xl:h-[720px]"
             />
-          ) : (
+          ) : project.image ? null /* Com prints e sem vídeo: só as miniaturas */ : (
             <div className="flex aspect-video items-center justify-center rounded-nav-btn bg-navy xl:aspect-auto xl:h-[720px]">
               <div className="flex flex-col items-center gap-4">
                 <span
@@ -73,30 +79,44 @@ export function ProjectDetail() {
               </div>
             </div>
           )}
-          <ul className="m-0 grid list-none grid-cols-2 gap-4 p-0 md:grid-cols-4">
-            {thumbs.map((thumb) => (
+          <ul className="m-0 grid list-none grid-cols-3 gap-3 p-0 md:gap-4">
+            {thumbs.map((thumb, i) => (
               <li
                 key={thumb.label}
-                className={`flex aspect-[16/10] items-center justify-center overflow-hidden rounded-nav-btn bg-placeholder ${
-                  thumb.active ? 'outline-2 outline-offset-2 outline-primary' : ''
-                }`}
+                className="flex aspect-[16/10] items-center justify-center overflow-hidden rounded-nav-btn bg-placeholder"
               >
-                {'image' in thumb && thumb.image ? (
-                  <img
-                    src={thumb.image.src}
-                    alt={thumb.image.alt}
-                    loading="lazy"
-                    decoding="async"
-                    width={320}
-                    height={200}
-                    className="h-full w-full object-cover"
-                  />
+                {thumb.image ? (
+                  <button
+                    type="button"
+                    aria-label={`Ampliar ${thumb.image.alt}`}
+                    aria-haspopup="dialog"
+                    onClick={() => setLightboxIndex(galleryOffset + i)}
+                    className="group h-full w-full cursor-zoom-in border-0 bg-transparent p-0"
+                  >
+                    <img
+                      src={thumb.image.src}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      width={320}
+                      height={200}
+                      className="h-full w-full object-cover transition-transform duration-300 ease-[ease] group-hover:scale-[1.04]"
+                    />
+                  </button>
                 ) : (
                   <span className="font-mono text-[12px] text-muted">{thumb.label}</span>
                 )}
               </li>
             ))}
           </ul>
+          {lightboxIndex !== null && (
+            <ImageLightbox
+              images={projectImages(project)}
+              startIndex={lightboxIndex}
+              title={project.title}
+              onClose={closeLightbox}
+            />
+          )}
         </section>
 
         <section className="grid grid-cols-1 gap-x-6 gap-y-12 px-(--gutter) pt-20 pb-24 xl:grid-cols-12 xl:pt-24 xl:pb-[120px]">
