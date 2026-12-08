@@ -243,8 +243,8 @@ export const projects: Project[] = [
       { src: dcContacts, alt: 'Modal de contatos de uma campanha com importação por CSV, status de cada número, detecção e quantidade de tentativas' },
     ],
     video: dcDemo,
-    // Código privado: sem link para o GitHub
-    links: { demo: 'https://discador.easytecbrasil.com.br' },
+    // Código privado e sem demo pública: o vídeo e os prints mostram o sistema
+    links: {},
     duration: '4 meses',
     status: 'Em produção',
     context:
