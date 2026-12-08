@@ -27,6 +27,17 @@ export function ProjectCard({ project }: { project: Project }) {
             GitHub ↗
           </a>
         )}
+        {project.links.demo && (
+          <a
+            href={project.links.demo}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link-sm"
+            aria-label={`Demo de ${project.title}`}
+          >
+            Demo ↗
+          </a>
+        )}
       </div>
     </article>
   )

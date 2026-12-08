@@ -83,9 +83,9 @@ export const site = {
     fileName: 'curriculo.pdf',
     size: '170 KB',
   },
-  /** Aparece no agora.md e no rodapé ("último commit"). */
-  updatedAt: 'nov 2026',
-  year: '2026',
+  /** Aparece no agora.md e no rodapé ("último commit"). Preenchidos com a data do build (vite.config.ts). */
+  updatedAt: __BUILD_MONTH__,
+  year: __BUILD_YEAR__,
 }
 
 export const profile = {
@@ -139,7 +139,7 @@ export const stack: Tech[] = [
 export const services = {
   title: 'Como posso ajudar?',
   intro:
-    'Trabalho com prazer e satisfação, principalmente quando posso oferecer a solução de um problema através de um software ou automação. Meu foco é fazer sistemas conversarem entre si, melhorando a experiência de quem usa no dia a dia.',
+    'Gosto de resolver problemas com software e automação, principalmente fazendo sistemas conversarem entre si. O objetivo é sempre melhorar o dia a dia de quem usa.',
   items: [
     {
       title: 'Aplicações web',
@@ -148,7 +148,7 @@ export const services = {
     {
       title: 'APIs e integrações',
       description:
-        'Conecto sistemas, ERPs e serviços externos via REST para reduzir trabalhos manuais repetitivos e agregar valor em nossa ferramenta.',
+        'Conecto sistemas, ERPs e serviços externos via REST para reduzir trabalho manual repetitivo e dar mais valor às ferramentas que você já usa.',
     },
     {
       title: 'Automação, telefonia e IA',
@@ -205,10 +205,10 @@ export const projects: Project[] = [
       { src: pfReports, alt: 'Relatórios de gastos por categoria, evolução do patrimônio e comparação entre meses' },
     ],
     links: {
-      github: profile.links.github, // TODO: link do repositório
+      github: 'https://github.com/luizalvesot/personal_finance',
       demo: 'https://personalfinance.tec.br',
     },
-    duration: '3 meses', // TODO: confirmar
+    duration: '3 meses (em evolução)',
     status: 'Em produção',
     context:
       'Planilhas e apps genéricos não tratam bem o cartão de crédito: a compra entra como gasto no dia, mas o dinheiro só sai da conta quando a fatura vence. O resultado é um saldo que não bate com a realidade e parcelas que somem do radar.',
@@ -269,13 +269,13 @@ export const projects: Project[] = [
     role: 'Fullstack - levantamento de requisitos e implementação',
     tags: ['Laravel', 'Bootstrap', 'Vite'],
     image: {
-      src: pmSales,
-      alt: 'Tela de vendas (PDV) com busca de produto, leitura de código de barras, opção de venda fiado e carrinho com totais',
+      src: pmProducts,
+      alt: 'Listagem de produtos com filtros por categoria, fornecedor e status, estoque, custo e preço de venda',
       width: 1440,
       height: 900,
     },
     gallery: [
-      { src: pmProducts, alt: 'Listagem de produtos com filtros por categoria, fornecedor e status, estoque, custo e preço de venda' },
+      { src: pmSales, alt: 'Tela de vendas (PDV) com busca de produto, leitura de código de barras, opção de venda fiado e carrinho com totais' },
       { src: pmCredit, alt: 'Listagem de vendas filtrada por "devedor", mostrando as vendas fiadas em aberto' },
       { src: pmListing, alt: 'Listagem de vendas com os totais do período e os cards de cada venda' },
     ],
@@ -298,8 +298,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'painel-de-status',
-    title: 'Painel de Status da Easytec Brasil',
-    year: '[ANO]', // TODO
+    title: 'Painel de Status',
+    year: '2026',
     type: 'Easytec Brasil',
     description:
       'Plataforma pública, acessada pelo site, para o cliente acompanhar e consultar o status dos serviços prestados pela empresa. Também oferece uma API consultada pelas plataformas de telefonia e de mensagens.',
