@@ -3,3 +3,7 @@ dist
 dist-ssr
 .git
 *.log
+docs
+README.md
+Dockerfile
+docker-compose.yml

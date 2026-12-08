@@ -92,9 +92,20 @@ npm run build      # checagem de tipos + build do cliente + SSR + pré-renderiza
 npm run preview    # serve a pasta dist/ localmente
 ```
 
-### Em produção
+### Com Docker
 
-O site roda em um container Docker com build em duas etapas: uma imagem Node gera a pasta `dist/` e uma imagem Nginx serve apenas os arquivos estáticos, atrás do Traefik com HTTPS.
+O [`Dockerfile`](Dockerfile) faz o build em duas etapas: uma imagem Node gera a pasta `dist/` e uma imagem Nginx serve apenas os arquivos estáticos.
+
+```bash
+docker build -t portfolio .
+docker run -p 8080:80 portfolio
+```
+
+Em produção, o [`docker-compose.yml`](docker-compose.yml) coloca o site atrás do Traefik, com HTTPS via Let's Encrypt:
+
+```bash
+git pull && docker compose up -d --build
+```
 
 ## Editando o conteúdo
 
