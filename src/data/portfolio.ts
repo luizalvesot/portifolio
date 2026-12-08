@@ -30,6 +30,11 @@ import pmProducts from '../assets/projects/pm-2-produtos.png'
 import pmCredit from '../assets/projects/pm-3-clientes.png'
 import pmListing from '../assets/projects/pm-4-listagem.png'
 import pmDemo from '../assets/projects/pm-demo.mp4'
+import dcDashboard from '../assets/projects/dc-1-dashboard.png'
+import dcCampaigns from '../assets/projects/dc-2-campanhas.png'
+import dcCalls from '../assets/projects/dc-3-chamadas.png'
+import dcContacts from '../assets/projects/dc-4-contatos.png'
+import dcDemo from '../assets/projects/dc-demo.mp4'
 
 export type Link = { label: string; href: string }
 
@@ -220,19 +225,39 @@ export const projects: Project[] = [
   {
     slug: 'discador',
     title: 'Discador',
-    year: '[ANO]', // TODO
+    year: '2026',
     type: 'Easytec Brasil',
     description:
       'Plataforma web integrada ao Asterisk para criar e gerenciar campanhas de disparo de chamadas com áudios em lote. Pode ser usada para fins comerciais, cobranças e comunicados.',
-    role: '[Fullstack]', // TODO
-    tags: ['Laravel', 'Bootstrap', 'JavaScript', 'API REST', 'Asterisk'],
+    role: 'Fullstack - da plataforma web à integração com o PABX',
+    tags: ['Laravel', 'Livewire', 'Bootstrap', 'API REST', 'Asterisk', 'Linux'],
+    image: {
+      src: dcDashboard,
+      alt: 'Dashboard do Discador com total de chamadas, taxa de atendimento, AMD humano, duração média e gráficos de chamadas por dia, status e tentativas',
+      width: 1440,
+      height: 900,
+    },
+    gallery: [
+      { src: dcCampaigns, alt: 'Lista de campanhas com status pendente, em andamento, pausada e finalizada, período e quantidade de contatos' },
+      { src: dcCalls, alt: 'Lista de chamadas com campanha, contato, destino, detecção humano ou máquina, fila, agente, duração e status em tempo real' },
+      { src: dcContacts, alt: 'Modal de contatos de uma campanha com importação por CSV, status de cada número, detecção e quantidade de tentativas' },
+    ],
+    video: dcDemo,
     // Código privado: sem link para o GitHub
     links: { demo: 'https://discador.easytecbrasil.com.br' },
-    duration: '[X meses]', // TODO
+    duration: '4 meses',
     status: 'Em produção',
-    context: '[Qual era o problema, quem sofria com ele e como era feito antes.]', // TODO
-    whatIDid: ['[Decisão técnica 1 e o porquê]', '[Decisão técnica 2 e o porquê]', '[Desafio resolvido]'], // TODO
-    result: '[Impacto concreto: tempo economizado, usuários, erros evitados.]', // TODO
+    context:
+      'Cobranças e campanhas de divulgação eram feitas à mão: alguém pegava a lista de contatos e ligava para cada número, um por um. O processo tomava muito tempo, exigia uma equipe grande só para discar e boa parte das ligações caía em caixa postal ou não era atendida.',
+    whatIDid: [
+      'Plataforma web em Laravel para montar campanhas: importação de contatos por CSV, período de execução, áudio personalizado, número de tentativas e blacklist',
+      'Integração via API com o PABX Asterisk, incluindo a parte do PABX: uma rotina no crontab verifica as campanhas ativas e dispara as chamadas pendentes',
+      'Detecção de atendimento humano ou máquina (AMD), para tocar o áudio só para pessoas e tentar de novo os números que não atenderam',
+      'Modo fila: quando a chamada é atendida por uma pessoa, ela é transferida para um agente disponível continuar o atendimento',
+      'Dashboard com chamadas por dia, taxa de atendimento, status e tentativas, e lista de chamadas com status em tempo real',
+    ],
+    result:
+      'O volume de ligações cresceu sem precisar de mais gente discando. Cobranças, lembretes e divulgações saem com áudios personalizados, e a equipe só entra na conversa quando há uma pessoa do outro lado da linha.',
   },
   {
     slug: 'padaria-manager',
