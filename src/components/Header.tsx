@@ -36,6 +36,7 @@ function Logo() {
 function ResumeButton({ className = '' }: { className?: string }) {
   return (
     <ResumeLink
+      data-umami-event-local="menu"
       className={`inline-flex h-10 items-center gap-2 rounded-nav-btn border border-border-strong bg-surface px-[14px] font-mono text-[13px] ${className}`}
     >
       curriculo.pdf

@@ -27,16 +27,35 @@ export function FeaturedProject({ project }: { project: Project }) {
         </dl>
         <Tags tags={project.tags} />
         <div className="mt-auto flex flex-col gap-3 md:flex-row">
-          <Link to={projectPath(project.slug)} className="btn btn-primary">
+          <Link
+            to={projectPath(project.slug)}
+            data-umami-event="projeto-detalhes"
+            data-umami-event-projeto={project.slug}
+            className="btn btn-primary"
+          >
             Ver detalhes
           </Link>
           {project.links.github && (
-            <a href={project.links.github} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+            <a
+              href={project.links.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-umami-event="projeto-codigo"
+              data-umami-event-projeto={project.slug}
+              className="btn btn-ghost"
+            >
               Código
             </a>
           )}
           {project.links.demo && (
-            <a href={project.links.demo} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+            <a
+              href={project.links.demo}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-umami-event="projeto-demo"
+              data-umami-event-projeto={project.slug}
+              className="btn btn-ghost"
+            >
               Demo ↗
             </a>
           )}

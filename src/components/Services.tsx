@@ -31,14 +31,14 @@ export function Services() {
             <p className="m-0 font-mono text-[13px] text-muted">{services.recruiter.label}</p>
             <p className="m-0 text-card leading-[1.2] font-semibold tracking-[-0.025em]">{services.recruiter.text}</p>
           </div>
-          <ResumeLink className="btn btn-primary w-full shrink-0 md:w-auto">{services.recruiter.cta}</ResumeLink>
+          <ResumeLink data-umami-event-local="servicos" className="btn btn-primary w-full shrink-0 md:w-auto">{services.recruiter.cta}</ResumeLink>
         </div>
         <div className="flex flex-col items-start gap-6 rounded-card bg-tint p-7 md:flex-row md:items-end md:justify-between md:p-9">
           <div className="flex flex-col gap-[10px]">
             <p className="m-0 font-mono text-[13px] text-primary-ink">{services.client.label}</p>
             <p className="m-0 text-card leading-[1.2] font-semibold tracking-[-0.025em]">{services.client.text}</p>
           </div>
-          <a href="#contato" className="btn btn-navy w-full shrink-0 md:w-auto">
+          <a href="#contato" data-umami-event="orcamento" className="btn btn-navy w-full shrink-0 md:w-auto">
             {services.client.cta}
           </a>
         </div>

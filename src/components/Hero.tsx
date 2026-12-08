@@ -50,16 +50,16 @@ export function Hero() {
             {hero.tagline.after}
           </p>
           <div className="flex flex-col gap-[14px] md:flex-row md:items-center">
-            <a href="#projetos" className="btn btn-primary">
+            <a href="#projetos" data-umami-event="ver-projetos" className="btn btn-primary">
               Ver projetos
               <ArrowDownIcon />
             </a>
-            <ResumeLink className="btn btn-ghost">Baixar currículo</ResumeLink>
+            <ResumeLink data-umami-event-local="hero" className="btn btn-ghost">Baixar currículo</ResumeLink>
             <div className="mt-2 flex gap-5 text-[15px] font-medium md:mt-0 md:ml-[14px]">
-              <a href={profile.links.github} target="_blank" rel="noopener noreferrer">
+              <a href={profile.links.github} target="_blank" rel="noopener noreferrer" data-umami-event="github" data-umami-event-local="hero">
                 GitHub ↗
               </a>
-              <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer">
+              <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer" data-umami-event="linkedin" data-umami-event-local="hero">
                 LinkedIn ↗
               </a>
             </div>

@@ -42,13 +42,27 @@ export function ProjectDetail() {
           </div>
           <div className="flex shrink-0 flex-col gap-3 md:flex-row">
             {project.links.github && (
-              <a href={project.links.github} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+              <a
+                href={project.links.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-umami-event="projeto-codigo"
+                data-umami-event-projeto={project.slug}
+                className="btn btn-ghost"
+              >
                 <CodeIcon />
                 Código no GitHub
               </a>
             )}
             {project.links.demo && (
-              <a href={project.links.demo} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+              <a
+                href={project.links.demo}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-umami-event="projeto-demo"
+                data-umami-event-projeto={project.slug}
+                className="btn btn-primary"
+              >
                 Ver demo ↗
               </a>
             )}
@@ -64,6 +78,7 @@ export function ProjectDetail() {
               controls
               playsInline
               preload="none"
+              onPlay={() => window.umami?.track('video-play', { projeto: project.slug })}
               className="block aspect-video w-full rounded-nav-btn bg-navy xl:aspect-auto xl:h-[720px]"
             />
           ) : project.image ? null /* Com prints e sem vídeo: só as miniaturas */ : (

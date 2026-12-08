@@ -39,7 +39,7 @@ export function About() {
             ]
           })}
         </dl>
-        <ResumeLink className="flex min-h-[72px] flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-board bg-primary px-6 py-3 text-white hover:text-white">
+        <ResumeLink data-umami-event-local="sobre" className="flex min-h-[72px] flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-board bg-primary px-6 py-3 text-white hover:text-white">
           <span className="flex items-center gap-[14px] text-[18px] font-semibold">
             <DownloadIcon size={22} strokeWidth={2} />
             Baixar currículo completo

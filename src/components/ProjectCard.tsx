@@ -13,12 +13,20 @@ export function ProjectCard({ project }: { project: Project }) {
         <Tags tags={project.tags} className="mt-1" />
       </div>
       <div className="mt-auto flex gap-6 border-t border-border-softer px-2 pt-3 pb-1">
-        <Link to={projectPath(project.slug)} className="link-sm" aria-label={`Detalhes de ${project.title}`}>
+        <Link
+          to={projectPath(project.slug)}
+          data-umami-event="projeto-detalhes"
+          data-umami-event-projeto={project.slug}
+          className="link-sm"
+          aria-label={`Detalhes de ${project.title}`}
+        >
           Detalhes →
         </Link>
         {project.links.github && (
           <a
             href={project.links.github}
+            data-umami-event="projeto-codigo"
+            data-umami-event-projeto={project.slug}
             target="_blank"
             rel="noopener noreferrer"
             className="link-sm"
@@ -30,6 +38,8 @@ export function ProjectCard({ project }: { project: Project }) {
         {project.links.demo && (
           <a
             href={project.links.demo}
+            data-umami-event="projeto-demo"
+            data-umami-event-projeto={project.slug}
             target="_blank"
             rel="noopener noreferrer"
             className="link-sm"

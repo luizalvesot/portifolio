@@ -19,23 +19,24 @@ export function Footer() {
       </h2>
       <a
         href={`mailto:${profile.email}`}
+        data-umami-event="email"
         className="self-start text-[20px] font-medium tracking-[-0.02em] break-all text-white underline decoration-sky decoration-2 underline-offset-[7px] hover:text-white md:text-card"
       >
         {profile.email}
       </a>
       <ul className="m-0 flex list-none flex-wrap gap-x-8 gap-y-3 p-0 text-[17px] font-medium">
         <li>
-          <a href={profile.links.github} {...external} className="text-white hover:text-white">
+          <a href={profile.links.github} {...external} data-umami-event="github" data-umami-event-local="contato" className="text-white hover:text-white">
             GitHub ↗
           </a>
         </li>
         <li>
-          <a href={profile.links.linkedin} {...external} className="text-white hover:text-white">
+          <a href={profile.links.linkedin} {...external} data-umami-event="linkedin" data-umami-event-local="contato" className="text-white hover:text-white">
             LinkedIn ↗
           </a>
         </li>
         <li>
-          <a href={profile.links.whatsapp} {...external} className="text-white hover:text-white">
+          <a href={profile.links.whatsapp} {...external} data-umami-event="whatsapp" data-umami-event-local="contato" className="text-white hover:text-white">
             WhatsApp ↗
           </a>
         </li>
